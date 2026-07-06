@@ -146,6 +146,30 @@ O serviço é stateless: a validação de access token é só verificação de a
 
 **Observabilidade:** métricas Prometheus em `/actuator/prometheus` (adicione a dependência `micrometer-registry-prometheus` ao levar para produção).
 
+## Deploy em produção (VPS)
+
+Arquivos de produção **separados** do compose de dev: [docker-compose.prod.yml](docker-compose.prod.yml) e [.env.prod.example](.env.prod.example). Sobem app + Postgres + Redis; **Postgres e Redis não expõem porta no host** (só a rede interna do Docker os acessa), e a app escuta apenas em `127.0.0.1:8080`.
+
+```bash
+# 1. Configurar os segredos
+cp .env.prod.example .env.prod
+openssl rand -base64 48        # gere o JWT_SECRET e cole no .env.prod
+# preencha também POSTGRES_PASSWORD, SMTP_*, APP_BASE_URL, CORS_ALLOWED_ORIGINS
+
+# 2. Subir
+docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+
+# 3. Verificar
+docker compose -f docker-compose.prod.yml ps        # todos healthy
+curl http://127.0.0.1:8080/actuator/health/readiness # {"status":"UP"}
+```
+
+O container roda com o perfil `prod` (`SPRING_PROFILES_ACTIVE=prod`), que **não tem fallback para o `JWT_SECRET`** — se a variável faltar, a app se recusa a subir (evita rodar com segredo de dev). Migrations Flyway rodam automaticamente no start.
+
+**TLS/HTTPS:** a app fica no loopback de propósito. Coloque um reverse proxy na frente (Caddy, Nginx, Cloudflare Tunnel) terminando HTTPS e encaminhando para `127.0.0.1:8080`. Se o proxy sobrescrever `X-Forwarded-For`, ligue `RATE_LIMIT_TRUST_XFF=true` no `.env.prod` para o rate limit usar o IP real do cliente.
+
+**Segredos:** `.env.prod` está no `.gitignore` — nunca versione. Só os `*.example` vão para o git.
+
 ## O que falta implementar
 
 Todos os critérios de aceitação **obrigatórios** da spec estão atendidos (`mvn clean verify` → 32/32 verdes, endpoints validados manualmente). Os itens abaixo são recomendados/opcionais (seção 10 da spec) ou evoluções para produção — **nenhum é bloqueante**. Detalhamento e rastreio em [progress.md](progress.md).

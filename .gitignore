@@ -4,6 +4,12 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# Segredos de ambiente — NUNCA versionar (só os *.example vão pro git)
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
 ### STS ###
 .apt_generated
 .classpath

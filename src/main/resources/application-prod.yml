@@ -1,0 +1,25 @@
+# Perfil de produção. Ativado com SPRING_PROFILES_ACTIVE=prod.
+# Diferente do dev: sem secret com fallback (a app NÃO sobe sem JWT_SECRET),
+# SMTP com auth/STARTTLS e logging enxuto.
+app:
+  jwt:
+    # Sem default: se JWT_SECRET não estiver no ambiente, o placeholder não resolve
+    # e a aplicação falha ao subir — proposital, para nunca rodar com segredo de dev.
+    secret: ${JWT_SECRET}
+
+spring:
+  mail:
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+logging:
+  level:
+    root: INFO
+    com.miraluh.authservice: INFO
