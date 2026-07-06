@@ -1,0 +1,95 @@
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+  --bg: #0f1115;
+  --card: #1a1d24;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --muted: #9aa2b1;
+  --accent: #4f8cff;
+  --error: #ff6b6b;
+  --success: #4ecb71;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.card.wide { max-width: 720px; }
+
+h1 { margin-top: 0; font-size: 1.5rem; }
+h2 { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+h3 { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.25rem; }
+
+form { display: flex; flex-direction: column; gap: 1rem; }
+
+label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; color: var(--muted); }
+
+input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+
+button {
+  padding: 0.65rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button.danger { background: #3a2020; color: var(--error); border: 1px solid var(--error); }
+button.link { background: none; color: var(--accent); padding: 0; width: auto; text-decoration: underline; font-size: inherit; }
+
+.error { color: var(--error); font-size: 0.9rem; }
+.success { color: var(--success); font-size: 0.9rem; }
+.switch { color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+.dash-header { display: flex; justify-content: space-between; align-items: center; }
+.dash-header button { width: auto; }
+
+section { margin-top: 1.5rem; }
+
+.profile { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1rem; margin: 0; }
+.profile dt { color: var(--muted); }
+.profile dd { margin: 0; }
+
+.mono, .token { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+.token {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
